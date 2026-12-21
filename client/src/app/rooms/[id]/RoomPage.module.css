@@ -1,0 +1,137 @@
+.page {
+  min-height: 100vh;
+  padding: 40px 24px;
+  color: #f5f3ff;
+  background: #100e18;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  color: #8975e5;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.title {
+  margin: 8px 0;
+  font-size: 30px;
+  overflow-wrap: anywhere;
+}
+
+.owner,
+.source,
+.empty {
+  color: #9992aa;
+  font-size: 14px;
+}
+
+.connection {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #aaa3bb;
+  font-size: 14px;
+}
+
+.status {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #d69a48;
+}
+
+.connected {
+  background: #45c58a;
+}
+
+.error {
+  padding: 12px 16px;
+  color: #ff929e;
+  background: #352027;
+  border: 1px solid #60313d;
+  border-radius: 9px;
+}
+
+.playerSection,
+.usersSection,
+.playbackSection {
+  margin-bottom: 24px;
+  padding: 22px;
+  background: #171522;
+  border: 1px solid #302b42;
+  border-radius: 14px;
+}
+
+.playerPlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 420px;
+  color: #9992aa;
+  background: #09080e;
+  border-radius: 10px;
+}
+
+.usersSection h2,
+.playbackSection h2 {
+  margin: 0 0 18px;
+  font-size: 19px;
+}
+
+.usersList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.user {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px;
+  background: #211e2e;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.user span {
+  color: #9992aa;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 24px 14px;
+  }
+
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .playerPlaceholder {
+    min-height: 230px;
+  }
+}

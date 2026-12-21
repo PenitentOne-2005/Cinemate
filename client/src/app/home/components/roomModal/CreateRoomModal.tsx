@@ -105,9 +105,9 @@ const CreateRoomModal = ({
     };
 
     try {
-      const success = await onCreate(data);
+      const roomId = await onCreate(data);
 
-      if (success) {
+      if (roomId) {
         onClose();
       }
     } catch {

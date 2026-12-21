@@ -60,11 +60,11 @@ const useRooms = ({
       setMyRooms((prev) => [createdRoom, ...prev]);
       setMessage("Room successfully created.");
 
-      return true;
+      return createdRoom.id;
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to create room.");
 
-      return false;
+      return null;
     } finally {
       setIsCreating(false);
     }

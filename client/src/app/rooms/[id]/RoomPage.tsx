@@ -1,0 +1,91 @@
+"use client";
+
+import type { RoomPageProps } from "./interface";
+import { useRoomSocket } from "./hooks";
+import styles from "./RoomPage.module.css";
+
+const RoomPage = ({ room }: RoomPageProps) => {
+  const { isConnected, isJoined, users, playbackState, error } = useRoomSocket({
+    roomId: room.id,
+  });
+
+  return (
+    <main className={styles.page}>
+      <div className={styles.container}>
+        <header className={styles.header}>
+          <div>
+            <span className={styles.eyebrow}>CINEMEOW ROOM</span>
+            <h1 className={styles.title}>{room.name}</h1>
+            <p className={styles.owner}>
+              Created by {room.owner.username ?? "Unknown user"}
+            </p>
+          </div>
+
+          <div className={styles.connection}>
+            <span
+              className={`${styles.status} ${isJoined ? styles.connected : ""}`}
+            />
+            {isJoined
+              ? "Connected"
+              : isConnected
+                ? "Joining room..."
+                : "Connecting..."}
+          </div>
+        </header>
+
+        {error && (
+          <p className={styles.error} role="alert">
+            {error}
+          </p>
+        )}
+
+        <section className={styles.playerSection}>
+          <div className={styles.playerPlaceholder}>
+            <p>Video player will be here</p>
+          </div>
+
+          {room.source === "youtube" && room.sourceUrl && (
+            <p className={styles.source}>Video source: YouTube</p>
+          )}
+
+          {room.source === "drive" && (
+            <p className={styles.source}>Video source: Google Drive</p>
+          )}
+        </section>
+
+        <section className={styles.usersSection}>
+          <h2>Participants ({users.length})</h2>
+
+          {users.length === 0 ? (
+            <p className={styles.empty}>No participants yet.</p>
+          ) : (
+            <ul className={styles.usersList}>
+              {users.map((userId: string) => (
+                <li key={userId} className={styles.user}>
+                  {userId === room.owner.id ? "Owner" : "Participant"}
+                  <span>{userId}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        <section className={styles.playbackSection}>
+          <h2>Playback state</h2>
+
+          {playbackState ? (
+            <p>
+              {playbackState.isPlaying ? "Playing" : "Paused"}
+              {" · "}
+              {Math.floor(playbackState.currentTime)} sec
+            </p>
+          ) : (
+            <p className={styles.empty}>Playback has not started yet.</p>
+          )}
+        </section>
+      </div>
+    </main>
+  );
+};
+
+export default RoomPage;

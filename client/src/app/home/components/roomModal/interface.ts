@@ -5,7 +5,7 @@ export interface CreateRoomModalProps {
   friends: Friend[];
   isCreating: boolean;
   onClose: () => void;
-  onCreate: (data: CreateRoomData) => Promise<boolean>;
+  onCreate: (data: CreateRoomData) => Promise<string | null>;
 }
 
 export interface CreateRoomFormValues {

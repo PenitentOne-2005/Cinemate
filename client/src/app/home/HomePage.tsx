@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import type { HomePageProps } from "./interface";
+import type { CreateRoomData } from "@/app/services/rooms/rooms.service.types";
 import { useFriendships, useRooms } from "./hooks";
 import { CustomLink } from "../shared/components";
 import {
@@ -20,6 +22,8 @@ const HomePage = ({
   initialInvitedRooms,
   initialPublicRooms,
 }: HomePageProps) => {
+  const router = useRouter();
+
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 
   const {
@@ -60,6 +64,16 @@ const HomePage = ({
     initialPublicRooms,
   });
 
+  const handleCreateRoomAndNavigate = async (data: CreateRoomData) => {
+    const roomId = await handleCreateRoom(data);
+
+    if (roomId) {
+      router.push(`/rooms/${roomId}`);
+    }
+
+    return roomId;
+  };
+
   return (
     <main className={styles.page}>
       <div className={styles.container}>
@@ -92,7 +106,7 @@ const HomePage = ({
             friends={friends}
             isCreating={isCreating}
             onClose={() => setIsCreateModalOpen(false)}
-            onCreate={handleCreateRoom}
+            onCreate={handleCreateRoomAndNavigate}
           />
         )}
 
