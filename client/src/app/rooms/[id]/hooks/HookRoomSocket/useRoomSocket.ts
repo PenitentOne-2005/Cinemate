@@ -64,8 +64,13 @@ const useRoomSocket = ({ roomId }: UseRoomSocketProps) => {
     socket.connect();
 
     return () => {
-      socket.emit("leave-room");
-      socket.disconnect();
+      if (socket.connected && isJoined) {
+        socket.emit("leave-room", () => {
+          socket.disconnect();
+        });
+      } else {
+        socket.disconnect();
+      }
 
       socket.off("connect", handleConnect);
       socket.off("disconnect", handleDisconnect);
@@ -74,7 +79,7 @@ const useRoomSocket = ({ roomId }: UseRoomSocketProps) => {
       socket.off("playback-updated", handlePlaybackUpdated);
       socket.off("exception", handleException);
     };
-  }, [roomId]);
+  }, [roomId, isJoined]);
 
   useEffect(() => {
     if (!isJoined) return;

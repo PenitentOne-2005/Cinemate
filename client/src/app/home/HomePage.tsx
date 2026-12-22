@@ -74,6 +74,10 @@ const HomePage = ({
     return roomId;
   };
 
+  const handleJoinRoom = (roomId: string) => {
+    router.push(`/rooms/${roomId}`);
+  };
+
   return (
     <main className={styles.page}>
       <div className={styles.container}>
@@ -118,6 +122,7 @@ const HomePage = ({
           busyRoomId={busyRoomId}
           onDeleteRoom={handleDeleteRoom}
           onOpenCreateRoom={() => setIsCreateModalOpen(true)}
+          onJoinRoom={handleJoinRoom}
         />
 
         <UserSearch

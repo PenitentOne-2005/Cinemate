@@ -10,6 +10,7 @@ const RoomsSection = ({
   busyRoomId,
   onDeleteRoom,
   onOpenCreateRoom,
+  onJoinRoom,
 }: RoomsSectionProps) => {
   const myRoomIds = new Set(myRooms.map((room) => room.id));
 
@@ -57,14 +58,24 @@ const RoomsSection = ({
                   <span>Source: {room.source}</span>
                 </p>
 
-                <button
-                  className={styles.deleteButton}
-                  type="button"
-                  disabled={busyRoomId === room.id}
-                  onClick={() => onDeleteRoom(room.id)}
-                >
-                  {busyRoomId === room.id ? "Deleting..." : "Delete"}
-                </button>
+                <div className={styles.roomActions}>
+                  <Button
+                    className="dangerButton"
+                    type="button"
+                    disabled={busyRoomId === room.id}
+                    onClick={() => onDeleteRoom(room.id)}
+                  >
+                    {busyRoomId === room.id ? "Deleting..." : "Delete"}
+                  </Button>
+
+                  <Button
+                    className="primaryButton"
+                    type="button"
+                    onClick={() => onJoinRoom(room.id)}
+                  >
+                    Join room
+                  </Button>
+                </div>
               </article>
             ))}
           </div>
@@ -97,6 +108,13 @@ const RoomsSection = ({
                   <span>Owner: {room.owner.username ?? "Unknown user"}</span>
                   <span>Source: {room.source}</span>
                 </p>
+                <Button
+                  className="primaryButton"
+                  type="button"
+                  onClick={() => onJoinRoom(room.id)}
+                >
+                  Join room
+                </Button>
               </article>
             ))}
           </div>
@@ -129,6 +147,13 @@ const RoomsSection = ({
                   <span>Owner: {room.owner.username ?? "Unknown user"}</span>
                   <span>Source: {room.source}</span>
                 </p>
+                <Button
+                  className="primaryButton"
+                  type="button"
+                  onClick={() => onJoinRoom(room.id)}
+                >
+                  Join room
+                </Button>
               </article>
             ))}
           </div>

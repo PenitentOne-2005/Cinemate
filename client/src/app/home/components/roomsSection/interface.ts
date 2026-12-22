@@ -11,4 +11,5 @@ export interface RoomsSectionProps {
   busyRoomId: string | null;
   onDeleteRoom: (roomId: string) => void;
   onOpenCreateRoom: () => void;
+  onJoinRoom: (roomId: string) => void;
 }

@@ -28,6 +28,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
+
+  &:not(:last-child) {
+    margin-bottom: 0.9375rem;
+  }
 }
 
 .groupTitle {
@@ -84,11 +88,6 @@
   transition:
     border-color 0.2s ease,
     transform 0.2s ease;
-
-  &:hover {
-    border-color: #8170d8;
-    transform: translateY(-0.125rem);
-  }
 }
 
 .roomName {
@@ -114,30 +113,10 @@
   }
 }
 
-.deleteButton {
-  align-self: flex-start;
-  margin-top: 0.25rem;
-  padding: 0.5rem 0.875rem;
-  color: #ff9b9b;
-  background: #352027;
-  border: 1px solid #60313d;
-  border-radius: 0.5rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition:
-    background 0.2s ease,
-    border-color 0.2s ease;
-
-  &:hover:not(:disabled) {
-    background: #492631;
-    border-color: #a34c60;
-  }
-
-  &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
+.roomActions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
 }
 
 :is(.emptyMessage, .loadingMessage) {
@@ -182,8 +161,7 @@
     animation: none;
   }
 
-  .roomCard,
-  .deleteButton {
+  .roomCard {
     transition: none;
   }
 

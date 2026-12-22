@@ -199,7 +199,9 @@ export class RoomsGateway implements OnGatewayConnection {
     const roomId = client.data.roomId;
 
     if (!userId || !roomId) {
-      return;
+      return {
+        event: 'not-in-room',
+      };
     }
 
     const connection = JSON.stringify({
@@ -254,6 +256,14 @@ export class RoomsGateway implements OnGatewayConnection {
     await this.broadcastRoomUsers(roomId);
 
     delete client.data.roomId;
+
+    return {
+      event: 'left-room',
+      data: {
+        roomId,
+        userId,
+      },
+    };
   }
 
   @SubscribeMessage('playback-play')

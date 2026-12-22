@@ -39,6 +39,12 @@
   font-size: 14px;
 }
 
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .connection {
   display: flex;
   align-items: center;
@@ -51,7 +57,7 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #d69a48;
+  background: #00ff00;
 }
 
 .connected {
@@ -66,28 +72,57 @@
   border-radius: 9px;
 }
 
+.playerPlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  color: #9992aa;
+  background: #09080e;
+  border-radius: 10px;
+}
+
+.usersList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.roomLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: start;
+  gap: 24px;
+}
+
 .playerSection,
 .usersSection,
-.playbackSection {
-  margin-bottom: 24px;
+.playbackSection,
+.chatSection {
   padding: 22px;
   background: #171522;
   border: 1px solid #302b42;
   border-radius: 14px;
 }
 
-.playerPlaceholder {
+.playerSection {
+  min-width: 0;
+  height: 100%;
+}
+
+.sidebar {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 420px;
-  color: #9992aa;
-  background: #09080e;
-  border-radius: 10px;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
 }
 
 .usersSection h2,
-.playbackSection h2 {
+.playbackSection h2,
+.chatSection h2 {
   margin: 0 0 18px;
   font-size: 19px;
 }
@@ -109,12 +144,73 @@
   background: #211e2e;
   border-radius: 8px;
   font-size: 14px;
+
+  & span {
+    color: #9992aa;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
 }
 
-.user span {
-  color: #9992aa;
-  font-size: 11px;
-  overflow-wrap: anywhere;
+.chatSection {
+  display: flex;
+  flex-direction: column;
+  min-height: 300px;
+}
+
+.chatMessages {
+  flex: 1;
+  min-height: 180px;
+  padding: 12px;
+  background: #100e18;
+  border-radius: 8px;
+}
+
+.chatInput {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.user {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px;
+  background: #211e2e;
+  border-radius: 8px;
+  font-size: 14px;
+
+  & span {
+    color: #9992aa;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 900px) {
+  .roomLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chatSection {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .sidebar {
+    display: flex;
+  }
+
+  .playerPlaceholder {
+    min-height: 230px;
+  }
 }
 
 @media (max-width: 600px) {
@@ -129,9 +225,5 @@
 
   .title {
     font-size: 24px;
-  }
-
-  .playerPlaceholder {
-    min-height: 230px;
   }
 }
