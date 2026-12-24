@@ -1,7 +1,14 @@
 /// <reference types="youtube" />
 
+import { PlaybackState } from "../../hooks/HookRoomSocket/interface";
+
 export interface YouTubePlayerProps {
   videoUrl: string;
+  playbackState: PlaybackState | null;
+  isOwner: string;
+  onPlay: () => void;
+  onPause: () => void;
+  onSeek: (currentTime: number) => void;
 }
 
 declare global {

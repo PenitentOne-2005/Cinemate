@@ -93,12 +93,33 @@ const useRoomSocket = ({ roomId }: UseRoomSocketProps) => {
     return () => clearInterval(heartbeat);
   }, [isJoined]);
 
+  const play = () => {
+    if (!socket.connected || !isJoined) return;
+
+    socket.emit("playback-play");
+  };
+
+  const pause = () => {
+    if (!socket.connected || !isJoined) return;
+
+    socket.emit("playback-pause");
+  };
+
+  const seek = (currentTime: number) => {
+    if (!socket.connected || !isJoined) return;
+
+    socket.emit("playback-seek", { currentTime });
+  };
+
   return {
     isConnected,
     isJoined,
     users,
     playbackState,
     error,
+    play,
+    pause,
+    seek,
   };
 };
 

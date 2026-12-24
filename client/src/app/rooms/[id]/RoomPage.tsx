@@ -4,12 +4,22 @@ import { useRouter } from "next/navigation";
 import type { RoomPageProps } from "./interface";
 import { useRoomSocket } from "./hooks";
 import { Button, Input } from "@/app/shared/components";
+import { YouTubePlayer } from "./components";
 import styles from "./RoomPage.module.css";
 
 const RoomPage = ({ room }: RoomPageProps) => {
   const router = useRouter();
 
-  const { isConnected, isJoined, users, playbackState, error } = useRoomSocket({
+  const {
+    isConnected,
+    isJoined,
+    users,
+    playbackState,
+    error,
+    play,
+    pause,
+    seek,
+  } = useRoomSocket({
     roomId: room.id,
   });
 
@@ -59,9 +69,20 @@ const RoomPage = ({ room }: RoomPageProps) => {
 
         <div className={styles.roomLayout}>
           <section className={styles.playerSection}>
-            <div className={styles.playerPlaceholder}>
-              <p>Video player will be here</p>
-            </div>
+            {room.source === "youtube" && room.sourceUrl ? (
+              <YouTubePlayer
+                videoUrl={room.sourceUrl}
+                playbackState={playbackState}
+                isOwner={room.owner.id}
+                onPlay={play}
+                onPause={pause}
+                onSeek={seek}
+              />
+            ) : (
+              <div className={styles.playerPlaceholder}>
+                <p>Video source is not available.</p>
+              </div>
+            )}
           </section>
 
           <aside className={styles.sidebar}>
