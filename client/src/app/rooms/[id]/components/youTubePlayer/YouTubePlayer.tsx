@@ -71,6 +71,34 @@ const YouTubePlayer = ({
     };
   }, [videoUrl, videoId]);
 
+  useEffect(() => {
+    const player = playerRef.current;
+
+    if (!isReady || !player || !playbackState) return;
+
+    const elapsedTime = playbackState.isPlaying
+      ? (Date.now() - playbackState.updatedAt) / 1000
+      : 0;
+
+    const targetTime = Math.max(0, playbackState.currentTime + elapsedTime);
+
+    const currentTime = player.getCurrentTime();
+
+    if (Math.abs(currentTime - targetTime) > 1.5) {
+      player.seekTo(targetTime, true);
+    }
+
+    if (playbackState.isPlaying) {
+      if (player.getPlayerState() !== window.YT.PlayerState.PLAYING) {
+        player.playVideo();
+      }
+    } else {
+      if (player.getPlayerState() !== window.YT.PlayerState.PAUSED) {
+        player.pauseVideo();
+      }
+    }
+  }, [playbackState, isReady]);
+
   if (!videoId) {
     return <div className={styles.error}>Invalid YouTube URL.</div>;
   }
@@ -84,6 +112,18 @@ const YouTubePlayer = ({
       {!isReady && <Loader />}
 
       <div ref={containerRef} className={styles.iframeContainer} />
+
+      {isOwner && isReady && (
+        <div className={styles.controls}>
+          <button type="button" onClick={onPlay}>
+            Play
+          </button>
+
+          <button type="button" onClick={onPause}>
+            Pause
+          </button>
+        </div>
+      )}
     </div>
   );
 };

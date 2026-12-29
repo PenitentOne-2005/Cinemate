@@ -1,8 +1,11 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { RoomPageProps } from "./interface";
 import { useRoomSocket } from "./hooks";
+import { AuthUser } from "@/app/shared/types";
+import { authService } from "@/app/services";
 import { Button, Input } from "@/app/shared/components";
 import { YouTubePlayer } from "./components";
 import styles from "./RoomPage.module.css";
@@ -22,6 +25,12 @@ const RoomPage = ({ room }: RoomPageProps) => {
   } = useRoomSocket({
     roomId: room.id,
   });
+
+  const [currentUser, setCurrentUser] = useState<AuthUser | null>(null);
+
+  useEffect(() => {
+    authService.getCurrentUser().then(setCurrentUser).catch(console.error);
+  }, []);
 
   const handleLeaveRoom = () => {
     router.back();
@@ -73,7 +82,7 @@ const RoomPage = ({ room }: RoomPageProps) => {
               <YouTubePlayer
                 videoUrl={room.sourceUrl}
                 playbackState={playbackState}
-                isOwner={room.owner.id}
+                isOwner={currentUser?.id === room.owner.id}
                 onPlay={play}
                 onPause={pause}
                 onSeek={seek}
